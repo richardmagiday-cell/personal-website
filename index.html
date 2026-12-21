@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Richard Magiday | Software Developer</title>
+  <meta name="description" content="Richard Magiday: Computer Science student at UCF building web apps, games, data projects and embedded systems.">
+  <meta property="og:title" content="Richard Magiday | Software Developer">
+  <meta property="og:description" content="Projects, skills and contact info.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash of the wrong colors.
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.documentElement.dataset.theme = saved || (prefersLight ? 'light' : 'dark');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a href="#top" class="logo">RM<span>.</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+            <span class="icon-sun" aria-hidden="true">☀️</span>
+            <span class="icon-moon" aria-hidden="true">🌙</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top">
+      <p class="eyebrow">Hi, I'm</p>
+      <h1>Richard Magiday</h1>
+      <p class="hero-role">I build <span class="typed" id="typed">web apps</span><span class="cursor" aria-hidden="true">|</span></p>
+      <p class="hero-text">
+        Computer Science student at UCF who likes going from low-level systems code to full-stack apps,
+        with a soft spot for algorithms, cryptography and well-engineered software.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">See my projects</a>
+        <a class="btn" href="https://github.com/richardmagiday-cell" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <dl class="hero-stats" id="githubStats" aria-live="polite">
+        <div><dt>Public repos</dt><dd data-stat="repos">–</dd></div>
+        <div><dt>Projects below</dt><dd data-stat="projects">–</dd></div>
+        <div><dt>Languages used</dt><dd data-stat="languages">–</dd></div>
+      </dl>
+    </section>
+
+    <section class="section container reveal" id="about">
+      <h2 class="section-title"><span>01.</span> About me</h2>
+      <div class="about-grid">
+        <div>
+          <p>
+            I'm a Computer Science student at the University of Central Florida. Most of my coursework is in
+            C and Java (data structures, systems software, computer architecture), and outside class I build projects
+            that I'd actually use: a gym tracker for my own training program, a semester planner for UCF students,
+            and a code checker that gives feedback before you submit an assignment.
+          </p>
+          <p>
+            I like understanding how things work under the hood, whether that's a flood-fill algorithm,
+            a hand-tracking model running in the browser, or a beat clock on an 8-bit microcontroller.
+          </p>
+        </div>
+        <ul class="about-facts">
+          <li><span>🎓</span> Computer Science @ UCF</li>
+          <li><span>💻</span> C · Java · Python · TypeScript</li>
+          <li><span>🔐</span> Interested in cryptography &amp; systems</li>
+          <li><span>🏋️</span> Lifts six days a week (and built an app to track it)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section container reveal" id="skills">
+      <h2 class="section-title"><span>02.</span> Skills</h2>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <section class="section container reveal" id="projects">
+      <h2 class="section-title"><span>03.</span> Projects</h2>
+      <div class="filters" id="filters" role="toolbar" aria-label="Filter projects by technology"></div>
+      <div class="projects-grid" id="projectsGrid"></div>
+      <p class="empty" id="emptyState" hidden>No projects match that filter yet.</p>
+    </section>
+
+    <section class="section container reveal contact" id="contact">
+      <h2 class="section-title"><span>04.</span> Get in touch</h2>
+      <p>
+        I'm open to software engineering internships and roles. If you'd like to talk about
+        a project, an opportunity, or just code, reach out.
+      </p>
+      <div class="contact-links" id="contactLinks"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Designed &amp; built by Richard Magiday · <span id="year"></span></p>
+    <p><a href="https://github.com/richardmagiday-cell/personal-website" target="_blank" rel="noopener">View source</a></p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

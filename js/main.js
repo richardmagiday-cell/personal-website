@@ -79,8 +79,115 @@ function renderContact() {
   }
 }
 
+// ---------- Theme ----------
+function setupThemeToggle() {
+  $('#themeToggle').addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  });
+}
+
+// ---------- Mobile nav ----------
+function setupMobileNav() {
+  const toggle = $('#navToggle');
+  const links = $('#navLinks');
+  const setOpen = (open) => {
+    links.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  toggle.addEventListener('click', () => setOpen(!links.classList.contains('open')));
+  links.addEventListener('click', (evt) => {
+    if (evt.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (evt) => {
+    if (evt.key === 'Escape') setOpen(false);
+  });
+}
+
+// ---------- Typing effect ----------
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function setupTyping() {
+  if (reducedMotion) return; // keep the static first role
+  const target = $('#typed');
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  (async () => {
+    let index = 0;
+    for (;;) {
+      const word = profile.roles[index];
+      for (let i = 1; i <= word.length; i++) {
+        target.textContent = word.slice(0, i);
+        await sleep(70);
+      }
+      await sleep(1600);
+      for (let i = word.length; i >= 0; i--) {
+        target.textContent = word.slice(0, i);
+        await sleep(35);
+      }
+      await sleep(250);
+      index = (index + 1) % profile.roles.length;
+    }
+  })();
+}
+
+// ---------- Scroll reveal ----------
+function setupReveal() {
+  const sections = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || reducedMotion) {
+    sections.forEach((s) => s.classList.add('visible'));
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.12 },
+  );
+  sections.forEach((s) => observer.observe(s));
+}
+
+// ---------- Live GitHub stats ----------
+async function loadGitHubStats() {
+  const setStat = (name, value) => {
+    $(`[data-stat="${name}"]`).textContent = value;
+  };
+  setStat('projects', projects.length);
+  setStat('languages', new Set(skills[0].items).size);
+
+  // Cache for an hour: the unauthenticated GitHub API allows 60 requests/hour per IP.
+  const CACHE_KEY = 'github-stats';
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) ?? 'null');
+    if (cached && Date.now() - cached.at < 60 * 60 * 1000) {
+      setStat('repos', cached.repos);
+      return;
+    }
+    const res = await fetch(`https://api.github.com/users/${profile.githubUser}`);
+    if (!res.ok) throw new Error(`GitHub API returned ${res.status}`);
+    const user = await res.json();
+    setStat('repos', user.public_repos);
+    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ repos: user.public_repos, at: Date.now() }));
+  } catch (err) {
+    console.warn('Could not load GitHub stats:', err);
+    setStat('repos', '—');
+  }
+}
+
 renderSkills();
 renderFilters();
 renderProjects();
 renderContact();
+setupThemeToggle();
+setupMobileNav();
+setupTyping();
+setupReveal();
+loadGitHubStats();
 $('#year').textContent = new Date().getFullYear();

@@ -1,0 +1,125 @@
+// All site content lives here so it can be updated without touching the layout code.
+
+const GITHUB_USER = 'richardmagiday-cell';
+const repo = (name) => `https://github.com/${GITHUB_USER}/${name}`;
+const pages = (name) => `https://${GITHUB_USER}.github.io/${name}/`;
+
+export const profile = {
+  githubUser: GITHUB_USER,
+  roles: ['web apps', 'browser games', 'data analyses', 'embedded systems', 'full-stack tools'],
+};
+
+// Leave a value empty ('') to hide that link on the site.
+export const contact = [
+  { label: 'GitHub', icon: '🐙', url: `https://github.com/${GITHUB_USER}` },
+  { label: 'LinkedIn', icon: '💼', url: '' },
+  { label: 'Email', icon: '✉️', url: '' }, // e.g. 'mailto:you@example.com'
+  { label: 'Résumé', icon: '📄', url: '' }, // e.g. 'assets/resume.pdf'
+];
+
+export const skills = [
+  { title: 'Languages', items: ['C', 'Java', 'Python', 'JavaScript', 'TypeScript', 'C++', 'SQL'] },
+  { title: 'Frontend', items: ['React', 'Next.js', 'React Native', 'HTML', 'CSS', 'Canvas API'] },
+  { title: 'Backend & Data', items: ['Node.js', 'FastAPI', 'PostgreSQL', 'Firebase', 'pandas', 'REST APIs'] },
+  { title: 'Tools', items: ['Git', 'GitHub Actions', 'Linux', 'Arduino', 'TensorFlow.js', 'pytest'] },
+];
+
+export const projects = [
+  {
+    title: 'Air Juggler',
+    emoji: '🤹',
+    description: 'A webcam-controlled juggling game. TensorFlow.js + MediaPipe track your hands in real time and you keep glowing orbs in the air with your palms.',
+    tags: ['JavaScript', 'TensorFlow.js', 'Canvas API'],
+    repo: repo('air-juggler'),
+    demo: pages('air-juggler'),
+    featured: true,
+  },
+  {
+    title: 'Habit Garden',
+    emoji: '🌱',
+    description: 'A habit tracker where every completed habit grows a virtual garden. Streaks, unlockable plants and daily goals, backed by PostgreSQL.',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL'],
+    repo: repo('habit-garden'),
+    featured: true,
+  },
+  {
+    title: 'Study Spot Finder',
+    emoji: '📚',
+    description: 'Find the best places on campus to study, rated on noise, Wi-Fi, outlets and how busy they are, with a map and student photos.',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Google Maps'],
+    repo: repo('study-spot-finder'),
+    featured: true,
+  },
+  {
+    title: 'AI Travel Planner',
+    emoji: '✈️',
+    description: 'Pick a destination and budget and get a day-by-day itinerary with places to visit and restaurants, plotted on a map. Save trips for later.',
+    tags: ['Next.js', 'TypeScript', 'OpenAI', 'Google Maps'],
+    repo: repo('ai-travel-planner'),
+    featured: true,
+  },
+  {
+    title: 'Live Sports Tracker',
+    emoji: '🏟️',
+    description: 'Follow your favorite teams with scores, schedules, standings and rosters. Accounts with saved teams, built on a sports API and PostgreSQL.',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'REST APIs'],
+    repo: repo('live-sports-tracker'),
+  },
+  {
+    title: 'Movie Night Matcher',
+    emoji: '🍿',
+    description: 'Swipe through movies with friends in a shared room until everyone matches, then see where the winner is streaming.',
+    tags: ['React', 'Firebase', 'REST APIs'],
+    repo: repo('movie-night-matcher'),
+  },
+  {
+    title: 'CodeChekr',
+    emoji: '🧪',
+    description: 'Upload code files and get static-analysis feedback before submitting assignments.',
+    tags: ['React', 'Python', 'FastAPI'],
+    repo: repo('codechekr'),
+  },
+  {
+    title: 'KnightPlan',
+    emoji: '🗓️',
+    description: 'Plans future semesters for UCF students based on prerequisites, graduation target and course load.',
+    tags: ['Next.js', 'Python', 'FastAPI', 'PostgreSQL'],
+    repo: repo('knightplan'),
+  },
+  {
+    title: 'FitTrackr',
+    emoji: '🏋️',
+    description: 'A mobile gym tracker built around a real 6-day push/pull/legs program, with editable templates and workout history stored on-device.',
+    tags: ['React Native', 'TypeScript', 'SQLite'],
+    repo: repo('Gym-tracker'),
+  },
+  {
+    title: 'Amazon Bestsellers Analysis',
+    emoji: '📊',
+    description: 'Exploratory analysis of 11 years of Amazon Top 50 bestsellers: data cleaning, tested analysis functions and a generated report with charts.',
+    tags: ['Python', 'pandas', 'pytest'],
+    repo: repo('amazon-bestsellers-analysis'),
+  },
+  {
+    title: 'Pixel Art Maker',
+    emoji: '🎨',
+    description: 'A browser pixel-art editor with fill, eyedropper, mirror mode, undo/redo, autosave and PNG export. No frameworks.',
+    tags: ['JavaScript', 'Canvas API', 'HTML', 'CSS'],
+    repo: repo('pixel-art-maker'),
+    demo: pages('pixel-art-maker'),
+  },
+  {
+    title: 'Pocket Rave',
+    emoji: '🎶',
+    description: 'An Arduino light and sound show: beat-synced NeoPixel patterns, a piezo bassline and a sound-reactive mode, with host-side unit tests.',
+    tags: ['C++', 'Arduino'],
+    repo: repo('pocket-rave'),
+  },
+  {
+    title: 'Trading Strategies',
+    emoji: '📈',
+    description: 'Pine Script strategies for TradingView: SMA crossover, EMA/VWAP scalping and VWAP trend-following.',
+    tags: ['Pine Script'],
+    repo: repo('Portfolia-trader-bot'),
+  },
+];

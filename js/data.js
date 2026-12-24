@@ -19,9 +19,9 @@ export const contact = [
 
 export const skills = [
   { title: 'Languages', items: ['C', 'Java', 'Python', 'JavaScript', 'TypeScript', 'C++', 'SQL'] },
-  { title: 'Frontend', items: ['React', 'Next.js', 'React Native', 'HTML', 'CSS', 'Canvas API'] },
-  { title: 'Backend & Data', items: ['Node.js', 'FastAPI', 'PostgreSQL', 'Firebase', 'pandas', 'REST APIs'] },
-  { title: 'Tools', items: ['Git', 'GitHub Actions', 'Linux', 'Arduino', 'TensorFlow.js', 'pytest'] },
+  { title: 'Frontend', items: ['React', 'Next.js', 'React Native', 'JavaFX', 'HTML', 'CSS', 'Canvas API'] },
+  { title: 'Backend & Data', items: ['Node.js', 'Spring Boot', 'FastAPI', 'PostgreSQL', 'SQLite', 'Firebase', 'pandas', 'NumPy', 'WebSockets', 'REST APIs'] },
+  { title: 'Tools', items: ['Git', 'GitHub Actions', 'Docker', 'Linux', 'Arduino', 'Maven', 'Vite', 'TensorFlow.js', 'pytest'] },
 ];
 
 export const projects = [
@@ -135,6 +135,31 @@ export const projects = [
     tags: ['JavaScript', 'Canvas API', 'HTML', 'CSS'],
     repo: repo('pixel-art-maker'),
     demo: pages('pixel-art-maker'),
+  },
+  {
+    title: 'Markdown Editor',
+    emoji: '📝',
+    description: 'A Markdown editor with live preview and scroll sync, built on a hand-written CommonMark-style parser with XSS-safe rendering, multiple documents and HTML export.',
+    tags: ['TypeScript', 'Parsing', 'Vite'],
+    repo: repo('markdown-editor'),
+    demo: pages('markdown-editor'),
+    featured: true,
+  },
+  {
+    title: 'Keyframe Studio',
+    emoji: '🎞️',
+    description: 'A visual editor for CSS @keyframes: drag keyframes on a timeline, shape easing with a bezier curve editor, scrub the preview and import existing CSS.',
+    tags: ['TypeScript', 'CSS', 'Web Animations API'],
+    repo: repo('keyframe-studio'),
+    demo: pages('keyframe-studio'),
+  },
+  {
+    title: 'Realtime Chat',
+    emoji: '💬',
+    description: 'Multi-room WebSocket chat with presence, typing indicators, an offline queue and reconnects that never lose or duplicate a message.',
+    tags: ['Node.js', 'TypeScript', 'WebSockets', 'Docker'],
+    repo: repo('realtime-chat'),
+    featured: true,
   },
   {
     title: 'File Backup',
